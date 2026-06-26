@@ -1,0 +1,677 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #000000;
+    --accent: #E68C36;
+    --bg-light: #F5F6FA;
+    --sidebar-width: 250px;
+    --text-grey: #888;
+    --border-color: #eee;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body { background-color: var(--bg-light); display: flex; color: #333; }
+a { text-decoration: none; }
+
+/* LOGIN PAGE */
+.login-container {
+    width: 100%; height: 100vh; display: flex;
+}
+.login-form {
+    width: 40%; background: white; padding: 50px; display: flex; flex-direction: column; justify-content: center;
+}
+.login-image {
+    width: 60%; display: flex; align-items: center; justify-content: center; background: white;
+}
+.input-group { margin-bottom: 20px; }
+.input-group input {
+    width: 100%; padding: 15px; background: #E0E0E0; border: none; border-radius: 8px; outline: none;
+}
+.btn-black {
+    width: 100%; padding: 15px; background: black; color: white; border: none; border-radius: 0; cursor: pointer; font-weight: bold;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: var(--sidebar-width); height: 100vh; background: white; position: fixed; padding: 25px;
+    border-right: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 10px;
+}
+.brand { 
+    font-size: 24px; font-weight: 800; margin-bottom: 40px; 
+    display: flex; align-items: center; gap: 10px; 
+}
+.brand i { color: var(--primary); }
+
+.menu-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px 20px; 
+    color: #666; border-radius: 12px; font-weight: 600; transition: 0.3s; 
+    font-size: 14px;
+}
+.menu-item:hover { background: #f4f4f4; color: #000; }
+.menu-item.active { 
+    background: #2d3436; color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+}
+.menu-item i { width: 20px; text-align: center; }
+
+/* Logout di bawah */
+.menu-bottom { margin-top: auto; }
+.btn-logout { color: #eb4d4b; font-weight: bold; display: flex; gap: 10px; align-items: center; margin-top: 20px; }
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 40px;
+}
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.page-title { font-size: 24px; font-weight: 700; color: #2d3436; }
+
+/* DASHBOARD CARDS */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 40px; }
+
+.card {
+    padding: 25px; border-radius: 20px; color: white;
+    position: relative; overflow: hidden; height: 160px;
+    display: flex; flex-direction: column; justify-content: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-5px); }
+
+.card h3 { font-size: 16px; font-weight: 500; opacity: 0.9; margin-bottom: 10px; }
+.card .value { font-size: 32px; font-weight: 700; }
+.card-icon-bg {
+    position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    font-size: 80px; opacity: 0.2; color: white;
+}
+.bg-blue { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+.bg-orange { background: linear-gradient(135deg, #FFA502, #FFC048); }
+.bg-pink { background: linear-gradient(135deg, #FF6B81, #FF4757); }
+
+/* TABLES */
+.table-container { background: white; padding: 20px; border-radius: 12px; border: 1px solid #eee; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th { 
+    text-align: left; padding: 15px 10px; 
+    border-bottom: 2px solid #f0f0f0; 
+    font-size: 13px; color: #888; text-transform: uppercase; letter-spacing: 0.5px;
+}
+td { padding: 20px 10px; border-bottom: 1px solid #f9f9f9; font-size: 14px; font-weight: 500; }
+tr:last-child td { border-bottom: none; }
+
+/* FORMS */
+.form-container { background: white; padding: 30px; border-radius: 12px; max-width: 800px; }
+.form-label { font-weight: 600; font-size: 18px; margin-bottom: 10px; display: block; }
+.form-control {
+    width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 20px;
+}
+.btn-save {
+    background: var(--accent); color: white; padding: 10px 30px; border: none; border-radius: 5px; cursor: pointer; float: right;
+}
+.btn-reset {
+    background: white; color: #333; border: 1px solid #ccc; padding: 10px 30px; border-radius: 5px; cursor: pointer; float: right; margin-right: 10px;
+}
+/* Status Badges */
+.badge { padding: 6px 12px; border-radius: 30px; font-size: 11px; font-weight: 700; }
+.badge-warning { background: #fff3cd; color: #856404; } /* Menunggu */
+.badge-info { background: #d1ecf1; color: #0c5460; } /* Proses */
+.badge-success { background: #d4edda; color: #155724; } /* Selesai */
+/* CHAT LIST */
+.chat-list { display: flex; flex-direction: column; gap: 15px; }
+.chat-item {
+    display: flex; align-items: center; gap: 15px; background: white; padding: 15px;
+    border-radius: 50px; border: 1px solid #eee; cursor: pointer;
+}
+.avatar { width: 50px; height: 50px; background: #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+/* =========================================
+   CSS for page Pesanan
+   ========================================= */
+
+   /* Styling tambahan khusus untuk tabel ringkasan */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+        }
+        .summary-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .table-summary {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table-summary th {
+            text-align: left;
+            padding: 10px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #ddd;
+            font-size: 14px;
+        }
+        .table-summary td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        .text-money {
+            font-weight: bold;
+            color: #E68C36;
+        }
+/* --- TAMBAHAN UNTUK HALAMAN PESANAN --- */
+
+/* Filter Box */
+.filter-box {
+    display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;
+}
+
+.btn-filter {
+    padding: 10px 20px;
+    border-radius: 50px;
+    background: white;
+    border: 1px solid #eee;
+    color: #888;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+.btn-filter:hover {
+    background: #f9f9f9; color: #333;
+}
+
+.btn-filter.active {
+    background: #E68C36; /* Warna Oranye Utama */
+    color: white;
+    border-color: #E68C36;
+    box-shadow: 0 4px 10px rgba(230, 140, 54, 0.4);
+}
+
+/* Tabel Spesifik Pesanan */
+.text-bold { font-weight: 700; color: #2d3436; font-size: 14px; }
+.text-sub { font-size: 12px; color: #999; margin-top: 4px; display: block; }
+
+.table-wrapper {
+    background: white; 
+    border-radius: 15px; 
+    padding: 5px; /* Padding tipis di luar tabel */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+table {
+    width: 100%; 
+    border-collapse: separate; 
+    border-spacing: 0;
+}
+thead th {
+    background: white;
+    color: #999;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 20px 15px;
+    border-bottom: 1px solid #eee;
+}
+tbody td {
+    background: white;
+    padding: 20px 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 14px;
+    color: #333;
+}
+.btn-update {
+    background: #E68C36; color: white;
+    padding: 8px 16px; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 12px;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: 0.2s;
+}
+.btn-update:hover { background: #d37b2b; }
+
+.badge-digital {
+    background: #e3f2fd; color: #0984e3; 
+    padding: 5px 10px; border-radius: 20px; 
+    font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px;
+}
+* Tombol Update */
+.btn-action-update {
+    background: #E68C36; color: white;
+    padding: 8px 18px; border-radius: 8px;
+    font-size: 12px; font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s;
+    display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-action-update:hover { background: #cf7a29; }
+
+/* Summary Section */
+.summary-container {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;
+}
+.stat-card {
+    background: white; border-radius: 15px; padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+}
+.stat-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+    font-weight: 700; font-size: 16px;
+}
+/* Badge Status & Pengiriman */
+.badge-status {
+    padding: 8px 15px; 
+    border-radius: 50px; /* Membuat sudut lebih bulat sempurna */
+    font-size: 11px; 
+    font-weight: 700;
+    display: inline-block; /* PENTING: Agar padding bekerja utuh */
+    white-space: nowrap;   /* PENTING: Mencegah teks turun ke baris kedua */
+    text-align: center;
+    min-width: 100px;      /* Opsional: Memberikan lebar minimum agar seragam */
+    line-height: 1.2;      /* Mengatur jarak baris agar rapi */
+}
+
+/* Warna Status (Pastikan ini tetap ada) */
+.status-menunggu { background: #fff8e1; color: #f39c12; }
+.status-proses   { background: #e3f2fd; color: #3498db; }
+.status-selesai  { background: #d4edda; color: #27ae60; }
+.status-batal    { background: #ffebee; color: #c0392b; }
+
+.btn-shipment {
+    background: #e1f5fe; color: #0288d1;
+    padding: 6px 12px; border-radius: 8px;
+    font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px;
+}
+/* Typography di dalam Tabel */
+.row-title {
+    font-weight: 700; color: #2d3436; font-size: 14px; margin-bottom: 4px; display: block;
+}
+.row-sub {
+    font-size: 12px; color: #999; font-weight: 500; display: block;
+}
+.row-sub i { margin-right: 4px; font-size: 10px; }
+/* Summary Cards Update */
+.summary-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 40px;
+}
+.summary-card {
+    background: white; padding: 25px; border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.summary-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+}
+.summary-title { font-size: 16px; font-weight: 700; margin: 0; }
+
+.table-summary th { background: transparent; color: #888; font-size: 11px; border-bottom: 1px solid #eee; }
+.table-summary td { padding: 15px 10px; font-size: 13px; font-weight: 600; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .summary-grid { grid-template-columns: 1fr; }
+    .filter-box { overflow-x: auto; padding-bottom: 5px; }
+    .btn-filter { white-space: nowrap; }
+}
+/* =========================================
+   CSS for Page Chat
+   ========================================= */
+
+   .chat-container { display: flex; height: 85vh; background: #fff; margin: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden; }
+        .chat-sidebar { width: 30%; border-right: 1px solid #eee; background: #f8f9fa; display: flex; flex-direction: column; }
+        .chat-sidebar-header { padding: 20px; background: #007bff; color: white; font-weight: bold; }
+        .contact-list { flex: 1; overflow-y: auto; }
+        
+        .contact-item { display: block; padding: 15px 20px; border-bottom: 1px solid #eee; color: #333; text-decoration: none; transition: 0.2s; }
+        .contact-item:hover { background: #e9ecef; }
+        .contact-item.active { background: #e3f2fd; border-left: 4px solid #007bff; }
+        
+        .contact-name { font-weight: bold; font-size: 14px; display: block; margin-bottom: 4px; }
+        .contact-info { font-size: 12px; color: #666; display: flex; justify-content: space-between; align-items: center; }
+        .badge-type { font-size: 10px; padding: 3px 8px; border-radius: 10px; color: white; font-weight: bold; }
+        
+        .chat-area { width: 70%; display: flex; flex-direction: column; background: #fff; }
+        .chat-header { padding: 15px 25px; border-bottom: 1px solid #eee; background: #fff; display: flex; justify-content: space-between; align-items: center; }
+        .chat-messages { flex: 1; padding: 20px; overflow-y: auto; background-color: #f0f2f5; display: flex; flex-direction: column; gap: 10px; }
+        
+        .message { max-width: 70%; padding: 10px 15px; border-radius: 15px; font-size: 14px; line-height: 1.4; position: relative; }
+        .message.admin { align-self: flex-end; background-color: #007bff; color: white; border-bottom-right-radius: 2px; }
+        .message.user { align-self: flex-start; background-color: white; color: #333; border-bottom-left-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .message.vendor { align-self: flex-start; background-color: #fff3e0; border: 1px solid #ffcc80; border-left: 4px solid #e65100; color: #333; border-bottom-left-radius: 2px; }
+        
+        .msg-time { font-size: 10px; margin-top: 5px; opacity: 0.7; text-align: right; display: block; }
+        .chat-input-area { padding: 20px; border-top: 1px solid #eee; background: white; }
+        .input-group { display: flex; gap: 10px; }
+        .chat-input { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 25px; outline: none; }
+        .btn-send { background: #007bff; color: white; border: none; padding: 0 25px; border-radius: 25px; cursor: pointer; font-weight: bold; }
+        .no-chat-selected { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #999; }
+        .no-chat-selected i { font-size: 50px; margin-bottom: 20px; color: #ddd; }
+
+/* --- STYLE KHUSUS HALAMAN PRODUK --- */
+
+/* Wrapper Form Putih */
+.form-wrapper {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    margin-bottom: 40px;
+}
+
+/* Grid Layout untuk Form (ID & Kategori sejajar) */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+/* Style Input File yang Lebih Cantik */
+.file-upload-wrapper {
+    border: 2px dashed #ddd;
+    padding: 20px;
+    border-radius: 10px;
+    background: #fdfdfd;
+    text-align: center;
+    transition: 0.3s;
+}
+.file-upload-wrapper:hover {
+    border-color: #E68C36;
+    background: #fff8e1;
+}
+.file-upload-wrapper input[type=file] {
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Group Tombol di Kanan */
+.btn-group-right {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* Tombol Reset (Outline) */
+.btn-reset-outline {
+    background: white;
+    border: 1px solid #ddd;
+    color: #666;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-reset-outline:hover {
+    border-color: #999;
+    color: #333;
+}
+
+/* Tombol Simpan (Solid Orange) */
+.btn-save-solid {
+    background: #E68C36;
+    border: 1px solid #E68C36;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-save-solid:hover {
+    background: #cf7a29;
+}
+
+/* Gambar Thumbnail di Tabel */
+.img-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Tombol Aksi Kecil */
+.btn-sm-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.btn-edit { background: #f39c12; }
+.btn-delete { background: #e74c3c; }
+.btn-sm-action:hover { opacity: 0.8; transform: scale(1.05); }
+/* --- DRAG & DROP UPLOAD STYLE --- */
+
+.drag-area {
+    border: 2px dashed #ccc;
+    height: 250px;
+    width: 100%;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: #fdfdfd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.drag-area.active {
+    border-color: #E68C36;
+    background: #fff8e1; /* Warna latar saat file di-drag di atasnya */
+}
+
+.drag-area .icon {
+    font-size: 50px;
+    color: #E68C36;
+    margin-bottom: 15px;
+}
+
+.drag-area header {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.drag-area span {
+    font-size: 12px;
+    color: #888;
+    margin: 6px 0 15px 0;
+}
+
+.drag-area button {
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    outline: none;
+    background: #E68C36;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.drag-area button:hover {
+    background: #cf7a29;
+}
+
+.drag-area img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain; /* Agar gambar preview pas di kotak */
+    border-radius: 12px;
+    display: none; /* Sembunyikan default */
+    z-index: 10;
+}
+
+.drag-area.has-image img {
+    display: block;
+}
+.drag-area.has-image .content-text {
+    display: none; /* Sembunyikan teks jika gambar sudah dipilih */
+}
+
+/* Responsive Form */
+@media (max-width: 768px) {
+    .form-grid-2 { grid-template-columns: 1fr; gap: 10px; }
+}
+/* --- STYLE KHUSUS HALAMAN HARGA --- */
+
+/* Badge Paket */
+.badge-paket {
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.paket-elegant {
+    background: #fff0f6; /* Pink Muda */
+    color: #c02669;      /* Pink Tua */
+    border: 1px solid #ffdeeb;
+}
+
+.paket-exclusive {
+    background: #e8f4fd; /* Biru Muda */
+    color: #106ba3;      /* Biru Tua */
+    border: 1px solid #d0ebff;
+}
+
+/* Deskripsi Fitur (List Style) */
+.feature-list {
+    margin: 0; padding: 0; list-style: none;
+    font-size: 13px; color: #555;
+    line-height: 1.6;
+}
+.feature-list li {
+    position: relative;
+    padding-left: 15px;
+}
+.feature-list li::before {
+    content: "•";
+    position: absolute; left: 0; top: 0;
+    color: #E68C36; font-weight: bold;
+}
+
+/* Tombol Edit Harga */
+.btn-edit-price {
+    background: #fff;
+    border: 1px solid #E68C36;
+    color: #E68C36;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12px;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: 0.2s;
+}
+.btn-edit-price:hover {
+    background: #E68C36; color: white;
+}
+/* --- DATE DIVIDER STYLE --- */
+.date-divider {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.date-divider span {
+    background-color: #e0f7fa; /* Warna latar biru muda lembut */
+    color: #555;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+/* =========================================
+   RESPONSIVE ADMIN (MOBILE)
+   ========================================= */
+
+@media (max-width: 768px) {
+    /* 1. Layout Body berubah dari Samping-sampingan jadi Atas-Bawah */
+    body {
+        flex-direction: column;
+    }
+
+    /* 2. Sidebar Pindah ke Atas */
+    .sidebar { 
+        width: 100%; 
+        height: auto; 
+        position: relative; 
+        padding: 15px; 
+        flex-direction: row; 
+        overflow-x: auto; 
+    }
+
+    .brand {
+        font-size: 24px;
+        margin-bottom: 0;
+        margin-right: 20px;
+    }
+
+    .menu-item {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+
+    /* 3. Konten Utama Full Width */
+    .main-content { 
+        margin-left: 0; 
+        width: 100%; 
+        padding: 20px; 
+    }
+
+    /* 4. Kartu Statistik (Dashboard) Stack ke Bawah */
+    .stats-grid { 
+        grid-template-columns: 1fr; 
+    }
+
+    /* 5. Tabel Agar Bisa Scroll Samping (PENTING) */
+    .table-container {
+        overflow-x: auto; /* Tambah scrollbar horizontal */
+    }
+    
+    .table-wrapper { overflow-x: auto; }
+    table { min-width: 600px; }
+
+    /* 6. Form di Admin */
+    .form-container {
+        padding: 20px;
+    }
+    
+    .btn-save, .btn-reset {
+        width: 100%; /* Tombol jadi full width */
+        margin-bottom: 10px;
+    }
+
+    /* 7. Summary Grid di Pesanan */
+    .summary-grid {
+        grid-template-columns: 1fr; /* Stack ke bawah */
+    }
+}
